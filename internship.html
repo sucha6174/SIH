@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PM Internship Scheme</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+/* --------------------- GLOBAL STYLES & VARIABLES --------------------- */
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --background-color: #f8f9fa;
+    --card-background: #fff;
+    --text-color: #333;
+    --heading-color: #212529;
+    --border-color: #dee2e6;
+    --blue-dark: #001f4c;
+    --blue-light: #e6f0ff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    line-height: 1.6;
+}
+
+/* --------------------- HEADER STYLES --------------------- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background-color: var(--card-background);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--heading-color);
+}
+
+.logo .mca {
+    background-color: var(--blue-dark);
+    color: var(--card-background);
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    margin-right: 0.5rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--secondary-color);
+    margin: 0 1rem;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: var(--primary-color);
+}
+
+.auth-buttons a, .user-menu a {
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    font-weight: 500;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.auth-buttons .login-btn {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+}
+
+.auth-buttons .login-btn:hover {
+    background-color: var(--primary-color);
+    color: var(--card-background);
+}
+
+.auth-buttons .register-btn {
+    background-color: var(--primary-color);
+    color: var(--card-background);
+    margin-left: 0.5rem;
+    border: 1px solid var(--primary-color);
+}
+
+.auth-buttons .register-btn:hover {
+    background-color: #0056b3;
+}
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.logout-btn {
+    background-color: #dc3545;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-left: 1rem;
+    font-weight: 500;
+}
+
+.logout-btn:hover {
+    background-color: #c82333;
+}
+.hero { background: #083b93; color: white; text-align: center; padding: 40px 20px 60px; }
+.hero h2 { margin: 0; font-size: 26px; }
+.hero p { margin: 10px 0 20px; font-size: 15px; }
+.filter-box { background: white; padding: 20px; border-radius: 8px; max-width: 1000px; margin: -40px auto 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+.row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+.row input, .row select { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; min-width: 150px; }
+.search-btn, .reset-btn { padding: 10px 14px; border-radius: 6px; cursor: pointer; font-size: 16px; }
+.search-btn { background: #083b93; border: none; color: white; }
+.reset-btn { border: 1px solid #083b93; background: white; color: #083b93; }
+hr { border: none; border-top: 1px solid #eee; margin: 10px 0; }
+.container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+.sort-bar { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+.sort-bar select { padding: 8px; border-radius: 6px; border: 1px solid #ccc; }
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    column-gap: 30px;
+    row-gap: 60px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: transform 0.2s;
+}
+.card:hover { transform: translateY(-5px); }
+.card h3 { margin: 0 0 8px; font-size: 18px; display: flex; align-items: center; justify-content: space-between; }
+.urgent { background: #e53e3e; color: white; font-size: 12px; padding: 2px 6px; border-radius: 12px; margin-left: 6px; }
+.company { font-weight: bold; margin-bottom: 8px; color: #333; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.tags span { display: inline-block; background: #f3f4f6; padding: 4px 8px; font-size: 12px; border-radius: 12px; }
+.description { font-size: 14px; color: #555; margin-bottom: 8px; }
+.info { font-size: 13px; color: #444; margin-bottom: 8px; }
+.deadline-text { color: red; font-size: 13px; margin-bottom: 8px; }
+.btns { display: flex; gap: 10px; margin-top: auto; }
+.btns button { flex: 1; padding: 8px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+.btns .view { background: white; border: 1px solid #ccc; color: #333; }
+.btns .deadline { background: #4a5568; color: white; border: none; }
+.hidden { display: none; }
+@media(max-width: 650px){
+    .cards { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header>
+    <div class="logo">
+        <span class="mca">MCA</span>
+        PM Internship Scheme
+    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="internship.html">Internships</a>
+        <a href="dash.html">Dashboard</a>
+    </nav>
+    <div class="auth-buttons" id="authBtns">
+        <a href="login.html" class="login-btn">
+            <i class="fas fa-sign-in-alt"></i> Login
+        </a>
+        <a href="register.html" class="register-btn">Register</a>
+    </div>
+    <div class="user-menu" id="userMenu" style="display:none;">
+        <a href="#" class="logout-btn">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+    </div>
+</header>
+<div class="hero">
+    <h2>Find Your Perfect Internship</h2>
+    <p>Discover opportunities that match your skills and aspirations</p>
+    <div class="filter-box">
+        <div class="row">
+            <input type="text" id="searchInput" placeholder="Search internships">
+            <select id="locationFilter">
+                <option value="">Select Location</option>
+                <option>Delhi</option>
+                <option>Bangalore</option>
+                <option>Hyderabad</option>
+                <option>Mumbai</option>
+                <option>Chennai</option>
+            </select>
+            <select id="categoryFilter">
+                <option value="">Select Category</option>
+                <option>Information Technology</option>
+                <option>Finance</option>
+                <option>Marketing</option>
+                <option>Human Resources</option>
+                <option>Legal</option>
+            </select>
+            <button class="search-btn" id="searchBtn">🔎</button>
+        </div>
+        <hr>
+        <div class="row">
+            <select id="durationFilter">
+                <option value="">Select Duration</option>
+                <option>1 Month</option>
+                <option>3 Months</option>
+                <option>6 Months</option>
+                <option>12 Months</option>
+            </select>
+            <select id="stipendFilter">
+                <option value="">Select Stipend</option>
+                <option>Unpaid</option>
+                <option>₹5000+</option>
+                <option>₹10000+</option>
+                <option>₹20000+</option>
+            </select>
+            <select id="modeFilter">
+                <option value="">Select Mode</option>
+                <option>Remote</option>
+                <option>On-site</option>
+                <option>Hybrid</option>
+            </select>
+            <button class="reset-btn" id="resetBtn">Reset Filters</button>
+        </div>
+    </div>
+</div>
+<div class="container">
+    <div class="sort-bar">
+        <select>
+            <option>Relevance</option>
+            <option>Stipend (High to Low)</option>
+            <option>Stipend (Low to High)</option>
+            <option>Deadline (Soonest)</option>
+            <option>Deadline (Furthest)</option>
+        </select>
+    </div>
+    <div class="cards" id="cardsContainer">
+        <div class="card" data-location="Remote" data-category="Information Technology" data-duration="6 months" data-mode="Remote" data-stipend="₹30000–₹45000">
+            <h3>Data Science Intern <span class="urgent">Urgent</span></h3>
+            <p class="company">AI Innovations Lab</p>
+            <div class="tags"><span>Information Technology</span><span>Remote</span></div>
+            <p class="description">Work on machine learning projects, data analysis, and AI model development.</p>
+            <p class="info">📍 Remote | 💰 ₹30,000–₹45,000 | ⏳ 6 months | 👥 312 applied</p>
+            <p class="deadline-text">Deadline passed</p>
+            <div class="tags"><span>Python</span><span>Machine Learning</span><span>Data Analysis</span></div>
+            <div class="btns"><button class="view">View Details</button><button class="deadline">Deadline Passed</button></div>
+        </div>
+        <div class="card" data-location="Bangalore" data-category="Information Technology" data-duration="6 months" data-mode="Hybrid" data-stipend="₹25000–₹35000">
+            <h3>Full Stack Developer Intern <span class="urgent">Urgent</span></h3>
+            <p class="company">Tech Solutions India Pvt Ltd</p>
+            <div class="tags"><span>Information Technology</span><span>Hybrid</span></div>
+            <p class="description">Work on cutting-edge web apps using React, Node.js, and cloud tech.</p>
+            <p class="info">📍 Bangalore | 💰 ₹25,000–₹35,000 | ⏳ 6 months | 👥 156 applied</p>
+            <p class="deadline-text">Deadline passed</p>
+            <div class="tags"><span>React</span><span>Node.js</span><span>JavaScript</span></div>
+            <div class="btns"><button class="view">View Details</button><button class="deadline">Deadline Passed</button></div>
+        </div>
+        <div class="card" data-location="Delhi" data-category="Finance" data-duration="6 months" data-mode="On-site" data-stipend="₹20000–₹30000">
+            <h3>Financial Analyst Intern</h3>
+            <p class="company">Corporate Finance Ltd</p>
+            <div class="tags"><span>Finance</span><span>On-site</span></div>
+            <p class="description">Assist in financial analysis, budgeting, and forecasting.</p>
+            <p class="info">📍 Delhi | 💰 ₹20,000–₹30,000 | ⏳ 6 months | 👥 234 applied</p>
+            <p class="deadline-text">Deadline passed</p>
+            <div class="tags"><span>Financial Analysis</span><span>Excel</span><span>Financial Modeling</span></div>
+            <div class="btns"><button class="view">View Details</button><button class="deadline">Deadline Passed</button></div>
+        </div>
+        <div class="card" data-location="Mumbai" data-category="Marketing" data-duration="3 months" data-mode="On-site" data-stipend="₹15000–₹20000">
+            <h3>Marketing Intern</h3>
+            <p class="company">BrandWave Media</p>
+            <div class="tags"><span>Marketing</span><span>On-site</span></div>
+            <p class="description">Assist in creating campaigns, social media management, and market research.</p>
+            <p class="info">📍 Mumbai | 💰 ₹15,000–₹20,000 | ⏳ 3 months | 👥 189 applied</p>
+            <p class="deadline-text">Deadline: 30 Sep</p>
+            <div class="tags"><span>SEO</span><span>Social Media</span><span>Content Writing</span></div>
+            <div class="btns"><button class="view">View Details</button><button class="deadline">Deadline Passed</button></div>
+        </div>
+        <div class="card" data-location="Hyderabad" data-category="Human Resources" data-duration="6 months" data-mode="Hybrid" data-stipend="₹10000–₹15000">
+            <h3>HR Intern</h3>
+            <p class="company">PeopleFirst Consultants</p>
+            <div class="tags"><span>Human Resources</span><span>Hybrid</span></div>
+            <p class="description">Work on recruitment, onboarding, and employee engagement activities.</p>
+            <p class="info">📍 Hyderabad | 💰 ₹10,000–₹15,000 | ⏳ 6 months | 👥 97 applied</p>
+            <p class="deadline-text">Deadline: 25 Sep</p>
+            <div class="tags"><span>Recruitment</span><span>Communication</span><span>HR Tools</span></div>
+            <div class="btns"><button class="view">View Details</button><button class="deadline">Deadline Passed</button></div>
+        </div>
+        <div class="card" data-location="Chennai" data-category="Legal" data-duration="12 months" data-mode="On-site" data-stipend="₹20000–₹25000">
+            <h3>Legal Intern</h3>
+            <p class="company">Justice & Co.</p>
+            <div class="tags"><span>Legal</span><span>On-site</span></div>
+            <p class="description">Assist legal team in drafting, compliance, and case research.</p>
+            <p class="info">📍 Chennai | 💰 ₹20,000–₹25,000 | ⏳ 12 months | 👥 76 applied</p>
+            <p class="deadline-text">Deadline: 10 Oct</p>
+            <div class="tags"><span>Law</span><span>Contracts</span><span>Compliance</span></div>
+            <div class="btns"><button class="view">View Details</button><button class="deadline">Deadline Passed</button></div>
+        </div>
+        <div class="card" data-location="Hyderabad" data-category="Human Resources" data-duration="6 months" data-mode="Hybrid" data-stipend="₹10000–₹15000">
+            <h3>Frontend Developer</h3>
+            <p class="company">PeopleFirst Consultants</p>
+            <div class="tags"><span>Human Resources</span><span>Hybrid</span></div>
+            <p class="description">Work on recruitment, onboarding, and employee engagement activities.</p>
+            <p class="info">📍 Hyderabad | 💰 ₹10,000–₹15,000 | ⏳ 6 months | 👥 97 applied</p>
+            <p class="deadline-text">Deadline: 25 Sep</p>
+            <div class="tags"><span>Recruitment</span><span>Communication</span><span>HR Tools</span></div>
+            <div class="btns"><button class="view">View Details</button><button class="deadline">Deadline Passed</button></div>
+        </div>
+        <div class="card" data-location="Hyderabad" data-category="Human Resources" data-duration="6 months" data-mode="Hybrid" data-stipend="₹10000–₹15000">
+            <h3>Full Stack Intern</h3>
+            <p class="company">PeopleFirst Consultants</p>
+            <div class="tags"><span>Human Resources</span><span>Hybrid</span></div>
+            <p class="description">Work on recruitment, onboarding, and employee engagement activities.</p>
+            <p class="info">📍 Hyderabad | 💰 ₹10,000–₹15,000 | ⏳ 6 months | 👥 97 applied</p>
+            <p class="deadline-text">Deadline: 25 Sep</p>
+            <div class="tags"><span>Recruitment</span><span>Communication</span><span>HR Tools</span></div>
+            <div class="btns"><button class="view">View Details</button><button class="deadline">Deadline Passed</button></div>
+        </div>
+        <div class="card" data-location="Hyderabad" data-category="Human Resources" data-duration="6 months" data-mode="Hybrid" data-stipend="₹10000–₹15000">
+            <h3>DataSpecialist Intern</h3>
+            <p class="company">PeopleFirst Consultants</p>
+            <div class="tags"><span>Human Resources</span><span>Hybrid</span></div>
+            <p class="description">Work on recruitment, onboarding, and employee engagement activities.</p>
+            <p class="info">📍 Hyderabad | 💰 ₹10,000–₹15,000 | ⏳ 6 months | 👥 97 applied</p>
+            <p class="deadline-text">Deadline: 25 Sep</p>
+            <div class="tags"><span>Recruitment</span><span>Communication</span><span>HR Tools</span></div>
+            <div class="btns"><button class="view">View Details</button><button class="deadline">Deadline Passed</button></div>
+        </div>
+    </div>
+</div>
+<script src="script.js"></script>
+<script>
+const filters = {
+  search: document.getElementById('searchInput'),
+  location: document.getElementById('locationFilter'),
+  category: document.getElementById('categoryFilter'),
+  duration: document.getElementById('durationFilter'),
+  stipend: document.getElementById('stipendFilter'),
+  mode: document.getElementById('modeFilter'),
+  resetBtn: document.getElementById('resetBtn'),
+  searchBtn: document.getElementById('searchBtn')
+};
+
+const cards = document.querySelectorAll('.card');
+
+function filterCards() {
+  const searchValue = filters.search.value.toLowerCase();
+  const locationValue = filters.location.value;
+  const categoryValue = filters.category.value;
+  const durationValue = filters.duration.value;
+  const stipendValue = filters.stipend.value;
+  const modeValue = filters.mode.value;
+
+  cards.forEach(card => {
+    const cardText = card.textContent.toLowerCase();
+    const cardLocation = card.dataset.location;
+    const cardCategory = card.dataset.category;
+    const cardDuration = card.dataset.duration;
+    const cardStipend = card.dataset.stipend;
+    const cardMode = card.dataset.mode;
+
+    const matchSearch = !searchValue || cardText.includes(searchValue);
+    const matchLocation = !locationValue || cardLocation.includes(locationValue);
+    const matchCategory = !categoryValue || cardCategory.includes(categoryValue);
+    const matchDuration = !durationValue || cardDuration.includes(durationValue);
+    const matchStipend = !stipendValue || cardStipend.includes(stipendValue);
+    const matchMode = !modeValue || cardMode.includes(modeValue);
+
+    if (matchSearch && matchLocation && matchCategory && matchDuration && matchStipend && matchMode) {
+      card.classList.remove('hidden');
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+}
+
+// Event listeners
+filters.searchBtn.addEventListener('click', filterCards);
+filters.location.addEventListener('change', filterCards);
+filters.category.addEventListener('change', filterCards);
+filters.duration.addEventListener('change', filterCards);
+filters.stipend.addEventListener('change', filterCards);
+filters.mode.addEventListener('change', filterCards);
+
+filters.resetBtn.addEventListener('click', () => {
+  filters.search.value = '';
+  filters.location.value = '';
+  filters.category.value = '';
+  filters.duration.value = '';
+  filters.stipend.value = '';
+  filters.mode.value = '';
+  filterCards();
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+  
+
+

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | PM Internship Portal</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* --------------------- GLOBAL STYLES & VARIABLES --------------------- */
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --background-color: #f8f9fa;
+            --card-background: #fff;
+            --text-color: #333;
+            --heading-color: #212529;
+            --border-color: #dee2e6;
+            --blue-dark: #001f4c;
+            --blue-light: #e6f0ff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--text-color);
+            background-color: var(--background-color);
+            line-height: 1.6;
+        }
+
+        /* --------------------- HEADER STYLES --------------------- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background-color: var(--card-background);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--heading-color);
+        }
+
+        .logo .mca {
+            background-color: var(--blue-dark);
+            color: var(--card-background);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            margin-right: 0.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            margin: 0 1rem;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        .auth-buttons a, .user-menu a {
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .auth-buttons .login-btn {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+
+        .auth-buttons .login-btn:hover {
+            background-color: var(--primary-color);
+            color: var(--card-background);
+        }
+
+        .auth-buttons .register-btn {
+            background-color: var(--primary-color);
+            color: var(--card-background);
+            margin-left: 0.5rem;
+            border: 1px solid var(--primary-color);
+        }
+
+        .auth-buttons .register-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logout-btn {
+            background-color: #dc3545; /* Red color */
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-left: 1rem;
+            font-weight: 500;
+        }
+
+        .logout-btn:hover {
+            background-color: #c82333; /* Darker red on hover */
+        }
+
+        /* --------------------- PAGE-SPECIFIC STYLES --------------------- */
+        .hero {
+            background: #004aad;
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .about-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .about-section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .about-section h2 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #004aad;
+        }
+
+        .about-section p {
+            font-size: 15px;
+            color: #444;
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media(max-width: 768px) {
+            .mission-vision {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* --------------------- FOOTER STYLES --------------------- */
+        footer {
+            background: #002d72;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+            margin-top: 40px;
+        }
+
+        /* --------------------- RESPONSIVE DESIGN --------------------- */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            nav {
+                margin-top: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <span class="mca">MCA</span>
+            PM Internship Scheme
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="internship.html">Internships</a>
+            <a href="dash.html">Dashboard</a>
+        </nav>
+        <div class="auth-buttons" id="authBtns">
+            <a href="login.html" class="login-btn">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+            <a href="register.html" class="register-btn">Register</a>
+        </div>
+        <div class="user-menu" id="userMenu" style="display:none;">
+            <a href="#" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h1>About the PM Internship Portal</h1>
+        <p>Empowering students with opportunities to gain hands-on experience through internships across India.</p>
+    </div>
+
+    <div class="about-container">
+        <div class="about-section">
+            <h2><i class="fa fa-info-circle"></i> Overview</h2>
+            <p>The PM Internship Portal is an initiative by the Government of India, Ministry of Corporate Affairs, to connect students with meaningful internship opportunities. It provides a centralized platform for discovering internships across various sectors, enhancing employability, and contributing to the nation’s growth.</p>
+        </div>
+
+        <div class="about-section mission-vision">
+            <div>
+                <h2><i class="fa fa-bullseye"></i> Our Mission</h2>
+                <p>To bridge the gap between students and organizations by offering accessible, transparent, and impactful internship opportunities.</p>
+            </div>
+            <div>
+                <h2><i class="fa fa-eye"></i> Our Vision</h2>
+                <p>To create a future-ready workforce by equipping young minds with skills, knowledge, and real-world experience.</p>
+            </div>
+        </div>
+
+        <div class="about-section">
+            <h2><i class="fa fa-handshake"></i> Key Features</h2>
+            <p>
+                • AI-Powered Recommendations for personalized internships <br>
+                • Easy application tracking and profile building <br>
+                • Verified organizations offering real opportunities <br>
+                • Transparent selection process <br>
+                • Skill-based matching for better outcomes
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2025 Government of India | Ministry of Corporate Affairs. All rights reserved.
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
